@@ -49,7 +49,5 @@ export class OpenApi3 extends BaseFormat {
     return result;
   }
 
-  protected fixSpec(): void {
-    // OpenAPI 3 specific fixes can be added here
-  }
+  protected fixSpec(): void {}
 }

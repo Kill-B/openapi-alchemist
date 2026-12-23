@@ -5,7 +5,6 @@ import { BaseFormat } from '../../types';
 import { assignOwn, decodePointer, resolveExternalFile, walkOwn } from '../refs';
 import { parseServerUrl, substituteVariables } from '../server-url';
 
-// Simple deep clone function to replace lodash.clonedeep
 function deepClone(obj: any): any {
   if (obj === null || typeof obj !== 'object') {
     return obj;
@@ -53,7 +52,6 @@ const SCHEMA_PROPERTIES = [
 ];
 const ARRAY_PROPERTIES = ['type', 'items'];
 
-// Pre-compile regex with case-insensitive flag for better performance
 const APPLICATION_JSON_REGEX = /^(application\/json|[^;/ \t]+\/[^;/ \t]+[+]json)[ \t]*(;.*)?$/i;
 const SUPPORTED_MIME_TYPES = {
   APPLICATION_X_WWW_URLENCODED: 'application/x-www-form-urlencoded',
@@ -559,7 +557,6 @@ export class OpenApi3ToSwagger2Converter {
   }
 
   private isJsonMimeType(type: string): boolean {
-    // Compile regex once instead of creating new instances
     return APPLICATION_JSON_REGEX.test(type);
   }
 

@@ -6,7 +6,6 @@ import { TestCases, SyntaxTestCases } from './test-cases';
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
 
-// Node.js specific setup functions
 function getFileName(dir: string, testCase: any): string {
   return path.join(
     __dirname,
@@ -83,13 +82,6 @@ describe('Converter', () => {
   });
 });
 
-// The "Converter" test suite above validates that all conversions are as expected.
-// It focuses on validating that the JavaScript object has the right content.
-// It does not check how the object is Marshaled out.
-//
-// The "Converter & Output Syntax" suite run a few similar tests
-// but focuses on validating that the output is json or yaml.
-// basically, it tests the various values that can be passed to spec.stringify
 describe('Converter & Output Syntax', () => {
   SyntaxTestCases.forEach((testCase: any) => {
     const testName =

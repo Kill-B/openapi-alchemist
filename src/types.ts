@@ -2,11 +2,6 @@ import * as Yaml from 'js-yaml';
 import * as fs from 'fs';
 import { assignOwn } from './lib/refs';
 
-// Native deep sort implementation
-/**
- * Native implementation of deep object sorting
- * Recursively sorts object properties while preserving arrays
- */
 function deepSortObject(obj: any, compareFn?: (a: string, b: string) => number): any {
   if (obj === null || typeof obj !== 'object') {
     return obj;
@@ -132,9 +127,7 @@ export abstract class BaseFormat {
     }
   }
 
-  public fillMissing(_dummyData?: any): void {
-    // Default implementation - can be overridden
-  }
+  public fillMissing(_dummyData?: any): void {}
 
   public validate(
     callback?: (err: any, result: ValidationResult) => void
@@ -168,12 +161,10 @@ export abstract class BaseFormat {
     const parsePromises = Object.values(this.parsers).map(
       (parser: (data: string) => Promise<any>) =>
         parser(data).catch((err: any) => {
-          // Return a rejected promise that won't be caught by Promise.any
           return Promise.reject(err);
         })
     );
 
-    // Use a more compatible approach for Promise.any
     return Promise.allSettled(parsePromises).then(results => {
       const successful = results.find(result => result.status === 'fulfilled');
       if (successful) {
@@ -249,7 +240,6 @@ export abstract class BaseFormat {
 
     const result = convert(this, passthrough).then(
       (spec: any): BaseFormat => {
-        // This will be set by the formats registry
         const FormatClass = (global as any).Formats?.[format];
         if (!FormatClass) {
           throw new Error(`Format ${format} not found in registry`);
@@ -321,9 +311,7 @@ export class Util {
 
     try {
       if (fs.existsSync(source)) return 'file';
-    } catch {
-      // Ignore file system errors
-    }
+    } catch {}
 
     if (source.startsWith('./') || source.startsWith('../') || !source.includes('://')) {
       return 'file';
@@ -338,7 +326,6 @@ export class Util {
     }
 
     if (Array.isArray(obj)) {
-      // For arrays, filter out undefined values
       for (let i = obj.length - 1; i >= 0; i--) {
         if (obj[i] === undefined) {
           obj.splice(i, 1);
@@ -347,7 +334,6 @@ export class Util {
         }
       }
     } else {
-      // For objects, recursively process and remove undefined properties
       const keys = Object.keys(obj);
       for (const key of keys) {
         if (obj[key] === undefined) {

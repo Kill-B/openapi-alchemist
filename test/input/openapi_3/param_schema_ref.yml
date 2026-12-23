@@ -10,17 +10,16 @@ paths:
           name: accountLevel
           required: true
           schema:
-            $ref: "#/components/schemas/accountLevel"
+            $ref: '#/components/schemas/accountLevel'
       responses:
         200:
-          $ref: "#/components/responses/defaultResponse"
-# complex objects have schema definitions
+          $ref: '#/components/responses/defaultResponse'
 components:
   responses:
     defaultResponse:
       description: Success
       content:
-        application/json: 
+        application/json:
           schema:
             $ref: '#/components/schemas/DefaultResponseObject'
   schemas:

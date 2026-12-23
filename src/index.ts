@@ -3,12 +3,10 @@ import { OpenApi3 } from './lib/formats/openapi_3';
 import { validateRefRoot } from './lib/refs';
 import { Swagger2 } from './lib/formats/swagger_2';
 
-// Register formats
 const Formats: { [key: string]: any } = {};
 Formats['swagger_2'] = Swagger2;
 Formats['openapi_3'] = OpenApi3;
 
-// Make formats available globally for the convertTo method
 (global as any).Formats = Formats;
 
 interface GetSpecOptions {
