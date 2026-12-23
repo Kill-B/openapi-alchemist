@@ -38,9 +38,7 @@ export class Util {
 
     try {
       if (fs.existsSync(source)) return 'file';
-    } catch {
-      // Ignore file system errors
-    }
+    } catch {}
 
     if (source.startsWith('./') || source.startsWith('../') || !source.includes('://')) {
       return 'file';
@@ -55,7 +53,6 @@ export class Util {
     }
 
     if (Array.isArray(obj)) {
-      // For arrays, filter out undefined values
       for (let i = obj.length - 1; i >= 0; i--) {
         if (obj[i] === undefined) {
           obj.splice(i, 1);
@@ -64,7 +61,6 @@ export class Util {
         }
       }
     } else {
-      // For objects, recursively process and remove undefined properties
       const keys = Object.keys(obj);
       for (const key of keys) {
         if (obj[key] === undefined) {

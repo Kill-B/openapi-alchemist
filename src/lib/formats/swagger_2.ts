@@ -17,7 +17,6 @@ export class Swagger2 extends BaseFormat {
   protected fixSpec(): void {
     const swagger = this.spec;
 
-    // Typical mistake is to make version number instead of string
     const version = swagger.info?.version;
     if (typeof version === 'number') {
       swagger.info.version = version % 1 ? version.toString() : version.toFixed(1);
@@ -27,7 +26,6 @@ export class Swagger2 extends BaseFormat {
 
     const basePath = swagger.basePath;
     if (typeof basePath === 'string') {
-      // Simple path normalization
       swagger.basePath = basePath.replace(/\/+/g, '/').replace(/\/$/, '') || '/';
     }
 

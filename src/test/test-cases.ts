@@ -15,7 +15,6 @@ interface TestCase {
 
 const TestCases: TestCase[] = [];
 
-// OpenAPI 3 to Swagger 2 conversion tests
 TestCases.push({
   in: { format: 'openapi_3', file: 'deprecated.yml' },
   out: { format: 'swagger_2', file: 'deprecated.yml' },
@@ -100,15 +99,11 @@ TestCases.push({
   skipBrowser: true,
 });
 
-//------------------ Json & Yaml test cases -------------------
-
 const SyntaxTestCases: TestCase[] = [];
 
 SyntaxTestCases.push({
   in: { format: 'openapi_3', file: 'param_schema_ref.yml' },
   out: { format: 'swagger_2', file: 'param_schema_unordered_ref.json', order: 'false' },
 });
-
-//---- exports ----
 
 export { TestCases, SyntaxTestCases };
